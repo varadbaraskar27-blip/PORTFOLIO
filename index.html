@@ -146,6 +146,12 @@ nav.scrolled .nlogo{max-width:380px}
 @media(max-width:800px){.abt{grid-template-columns:1fr}}
 @media(max-width:800px){.hero,.two{grid-template-columns:1fr}nav ul{gap:14px}.stage{order:-1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.resbtn{display:flex;justify-content:center;margin-top:14px;width:100%}
+.totop{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;opacity:0;pointer-events:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:1.3rem;cursor:pointer;transition:.25s}
+.totop.show{opacity:1;pointer-events:auto}
+.totop:hover{transform:translateY(-4px);border-color:var(--a);box-shadow:0 10px 26px rgba(200,136,79,.35)}
+nav ul{overflow-y:hidden}
+a.rlink{transition:.25s}a.rlink:hover{border-color:var(--a);transform:translateY(-2px)}
 </style>
 </head>
 <body>
@@ -156,6 +162,7 @@ nav.scrolled .nlogo{max-width:380px}
 const {useState,useEffect,useRef}=React, h=React.createElement;
 const EMAIL="varadbaraskar27@gmail.com",LI="https://www.linkedin.com/in/varad-h-baraskar/",GH="https://github.com/varadbaraskar27-blip/";
 const ROLES=["Backend & Full-Stack Developer","AI/ML Enthusiast","Apache Kafka & Real-Time Systems","RAG & LLM App Builder"];
+const CV="https://drive.google.com/file/d/1mipEuoqvKcw8cD3MKYTFB4llPY8jHW41/view?usp=sharing";
 const NAV=["Home","About","Skills","Experience","Projects","Achievements","Contact"];
 const SKILLS={"Languages":["Java","Python","C","C++","JavaScript"],"Backend & Web":["Node.js","Express.js","REST APIs","HTML5","CSS3"],"Databases":["MongoDB","MongoDB Atlas"],"Streaming & AI":["Apache Kafka","Machine Learning","RAG","LLM APIs","Vector DB"],"Tools":["Git","GitHub","Docker","Postman","Firebase","Netlify"],"Core CS":["DSA","OOP","DBMS","Operating Systems","Computer Networks","System Design Basics"]};
 const G="https://github.com/varadbaraskar27-blip/",ALL="https://github.com/varadbaraskar27-blip?tab=repositories";
@@ -227,12 +234,12 @@ function Contact(){
 }
 
 function App(){
-  const role=useTyping(ROLES),gl=useRef(),[sc,setSc]=useState(false);useEffect(()=>{const f=()=>setSc(scrollY>60);f();addEventListener("scroll",f,{passive:true});return()=>removeEventListener("scroll",f)},[]);
+  const role=useTyping(ROLES),gl=useRef(),[sc,setSc]=useState(false),[end,setEnd]=useState(false);useEffect(()=>{const f=()=>{setSc(scrollY>60);setEnd(innerHeight+scrollY>=document.documentElement.scrollHeight-60)};f();addEventListener("scroll",f,{passive:true});return()=>removeEventListener("scroll",f)},[]);
   useEffect(()=>{const mv=e=>{gl.current&&(gl.current.style.background=`radial-gradient(500px circle at ${e.clientX}px ${e.clientY}px,rgba(200,136,79,.14),transparent 60%)`)};addEventListener("pointermove",mv);return()=>removeEventListener("pointermove",mv)},[]);
   const chips=[["Kafka","6%","8%"],["RAG","14%","80%"],["Node.js","78%","2%"],["Python","84%","78%"]];
   return h(React.Fragment,null,
     h("div",{className:"blob b1"}),h("div",{className:"blob b2"}),h("div",{className:"glow",ref:gl}),
-    h("nav",{className:sc?"scrolled":""},h("a",{href:"#home",className:"logo nlogo"},"</>Varad ",h("b",null,"Baraskar")),h("ul",null,NAV.map(n=>h("li",{key:n},h("a",{href:"#"+n.toLowerCase()},n))))),
+    h("nav",{className:sc?"scrolled":""},h("a",{href:"#home",className:"logo nlogo"},"</>Varad ",h("b",null,"Baraskar")),h("ul",null,[...NAV.map(n=>h("li",{key:n},h("a",{href:"#"+n.toLowerCase()},n))),h("li",{key:"resume"},h("a",{href:CV,target:"_blank",rel:"noopener"},"Resume"))])),
     h("main",null,
       h("section",{id:"home",className:"hero2"},
         h("div",{className:"toprow"},h("span",{className:"tag"},"✦  Software Engineer Intern · CSE (AI & ML)  ✦")),
@@ -245,7 +252,8 @@ function App(){
         h(Rv,null,h("h2",null,"About ",h("span",{className:"grad"},"Me")),h("p",{className:"sub"},"A student engineer who likes shipping real things.")),
         h("div",{className:"abt"},
           h(Rv,null,h("div",{className:"pcard"},h("img",{className:"pphoto",src:PHOTO,alt:"Photo of Varad Baraskar"}),h("div",{className:"pname"},"Varad Baraskar"),h("div",{className:"prole"},"Backend & Full Stack Developer"),h("span",{className:"avail"},h("i"),"Available for opportunities")),
-            [["📍","Location","India"],["🎓","Focus","Full Stack, ML, DS"],["💼","Open to","Full-time / Internships"]].map(([ic,l,v])=>h("div",{className:"irow",key:l},h("span",{className:"ii"},ic),h("div",null,h("b",null,l),h("span",null,v))))),
+            [["📍","Location","India"],["🎓","Focus","Full Stack, ML, DS"],["💼","Open to","Full-time / Internships"]].map(([ic,l,v])=>h("div",{className:"irow",key:l},h("span",{className:"ii"},ic),h("div",null,h("b",null,l),h("span",null,v)))),
+            h("a",{className:"irow rlink",href:CV,target:"_blank",rel:"noopener"},h("span",{className:"ii"},"📄"),h("div",null,h("b",null,"Resume"),h("span",null,"View my CV ↗")))),
           h(Rv,{d:100},h("div",{className:"card"},h("p",{style:{fontSize:"1.05rem",color:"var(--tx)"}},"I’m a Computer Science & Engineering (AI & ML) student at Mumbai University and currently a Software Engineer Intern at Sapphire Infocom Pvt Ltd. I enjoy Java, Python, DSA, OOP, backend development, REST APIs and databases, and I’ve built and deployed full-stack and real-time applications with Node.js, Express.js, MongoDB and Apache Kafka. I’m looking for a Software Engineering role where I can contribute to scalable backend and product development."),
             h("div",{className:"stats"},[[11,"+","Projects"],[10,"+","Technologies"],[5,"","Certifications"],[2028,"","Graduating"]].map(([n,sf,l])=>h("div",{key:l},h(Count,{to:n,suffix:sf}),h("span",null,l)))))))),
       h("section",{id:"skills"},h(Rv,null,h("h2",null,"Technical ",h("span",{className:"grad"},"Stack"))),
@@ -266,7 +274,7 @@ function App(){
           h(Rv,{className:"card"},h("h3",null,"🏆 Achievements & Leadership"),h("p",null,"Worked on a Smart India Hackathon (SIH) problem statement, took part in a college-level hackathon and the Line Following ROBORACE competition, collaborated in cross-functional hackathon teams, and joined technical community events to learn emerging technologies and network with developers.")),
           h(Rv,{className:"card",d:100},h("h3",null,"📜 Certifications"),h("div",{className:"pills"},["Java Full Stack Development","Intro to Retrieval-Augmented Generation (RAG)","Ethical Considerations for Generative AI","Adobe Digital Productivity","Adobe Design Fundamentals with AI"].map(x=>h("span",{className:"pill",key:x},x)))))),
       h("section",{id:"contact"},h(Rv,null,h("h2",null,"Contact ",h("span",{className:"grad"},"Me"))),h(Contact))),
-    h("footer",null,h("div",{className:"logo flogo"},"</>Varad ",h("b",null,"Baraskar")),h("p",{className:"ftag"},"Shaping the Future with Technology"),h("p",null,"© 2026 Varad Baraskar. All rights reserved.")));
+    h("footer",null,h("button",{className:"totop"+(end?" show":""),type:"button","aria-label":"Back to top",onClick:()=>scrollTo({top:0,behavior:"smooth"})},"↑"),h("div",{className:"logo flogo"},"</>Varad ",h("b",null,"Baraskar")),h("p",{className:"ftag"},"Shaping the Future with Technology"),h("p",null,"© 2026 Varad Baraskar. All rights reserved.")));
 }
 ReactDOM.createRoot(document.getElementById("root")).render(h(App));
 </script>
